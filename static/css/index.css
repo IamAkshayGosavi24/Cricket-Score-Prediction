@@ -1,0 +1,484 @@
+/**
+ * Cricket Score Predictor - Index/Dashboard Page Styles
+ * Specific styles for the main dashboard page
+ */
+
+/* ========================================
+   INLINE STYLES FROM INDEX.HTML
+   Convert these inline style attributes to classes
+   ======================================== */
+
+/* Results Widget Header Gradient */
+.results-widget-header {
+    background: linear-gradient(135deg, var(--primary-orange) 0%, #fb923c 100%);
+}
+
+/* Match Summary Box */
+.match-summary-box {
+    background: var(--bg-input);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.match-summary-box h4 {
+    margin-bottom: 1rem;
+    color: var(--primary-blue);
+}
+
+.match-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.match-stat-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+}
+
+.match-stat-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Confidence Meter Section */
+.confidence-section {
+    margin-bottom: 1.5rem;
+}
+
+.confidence-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.confidence-label-text {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Model Info Center Text */
+.model-center-text {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.model-emoji {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.model-title {
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+}
+
+.model-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Model Info Stats Grid */
+.model-info-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.model-info-item {
+    background: var(--bg-input);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-orange);
+}
+
+.model-info-item.blue {
+    border-left: 4px solid var(--primary-blue);
+}
+
+.model-info-item.success {
+    border-left: 4px solid var(--success-color);
+}
+
+.model-info-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.model-info-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.model-info-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.model-info-value.medium {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Model Info Footer */
+.model-info-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+/* Widget Body No Padding */
+.widget-body-no-padding {
+    padding: 0;
+}
+
+/* Empty State Center Alignment */
+.empty-state-center {
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Results Widget Hidden State */
+.widget-hidden {
+    display: none;
+}
+
+/* Prediction Display Center */
+.prediction-display {
+    text-align: center;
+}
+
+.prediction-label {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.prediction-value {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--primary-orange-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0.5rem 0;
+}
+
+.prediction-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+/* Margin Utilities */
+.mb-small {
+    margin-bottom: 0.5rem;
+}
+
+.mb-medium {
+    margin-bottom: 1rem;
+}
+
+.mb-large {
+    margin-bottom: 1.5rem;
+}
+
+/* Text Alignment Utilities */
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* Color Utilities */
+.text-primary {
+    color: var(--text-primary);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-primary-blue {
+    color: var(--primary-blue);
+}
+
+.text-primary-orange {
+    color: var(--primary-orange);
+}
+
+/* Font Weight Utilities */
+.fw-normal {
+    font-weight: 400;
+}
+
+.fw-semibold {
+    font-weight: 600;
+}
+
+.fw-bold {
+    font-weight: 700;
+}
+
+/* Font Size Utilities */
+.fs-small {
+    font-size: 0.85rem;
+}
+
+.fs-normal {
+    font-size: 0.9rem;
+}
+
+.fs-medium {
+    font-size: 1rem;
+}
+
+.fs-large {
+    font-size: 1.2rem;
+}
+
+.fs-xlarge {
+    font-size: 3rem;
+}
+
+/* Spacing Utilities */
+.p-small {
+    padding: 0.5rem;
+}
+
+.p-medium {
+    padding: 1rem;
+}
+
+.p-large {
+    padding: 1.5rem;
+}
+
+.m-small {
+    margin: 0.5rem;
+}
+
+.m-medium {
+    margin: 1rem;
+}
+
+.m-large {
+    margin: 1.5rem;
+}
+
+/* Border Radius Utilities */
+.rounded-small {
+    border-radius: 8px;
+}
+
+.rounded-medium {
+    border-radius: 12px;
+}
+
+.rounded-large {
+    border-radius: 16px;
+}
+
+/* Background Utilities */
+.bg-input {
+    background: var(--bg-input);
+}
+
+.bg-card {
+    background: var(--bg-card);
+}
+
+/* Display Utilities */
+.d-none {
+    display: none;
+}
+
+.d-block {
+    display: block;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.d-grid {
+    display: grid;
+}
+
+/* Flexbox Utilities */
+.flex-row {
+    flex-direction: row;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.justify-start {
+    justify-content: flex-start;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.align-start {
+    align-items: flex-start;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.align-end {
+    align-items: flex-end;
+}
+
+/* Gap Utilities */
+.gap-small {
+    gap: 0.5rem;
+}
+
+.gap-medium {
+    gap: 1rem;
+}
+
+.gap-large {
+    gap: 1.5rem;
+}
+
+/* Grid Utilities */
+.grid-auto-fit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+/* ========================================
+   SPECIFIC WIDGET STYLES
+   ======================================== */
+
+/* Hero Widget Content */
+.hero-widget-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Widget Icon Colors */
+.widget-icon-primary {
+    color: var(--primary-blue);
+}
+
+.widget-icon-orange {
+    color: var(--primary-orange);
+}
+
+.widget-icon-success {
+    color: var(--success-color);
+}
+
+/* Badge Positioning */
+.badge-inline {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+/* Form Grid Responsive */
+.form-grid-responsive {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Loading Spinner Center */
+.loading-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Toast Container Fixed */
+.toast-container-fixed {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Scroll to Top Button Fixed */
+.scroll-to-top-fixed {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    z-index: 999;
+}
+
+/* Overlay Full Screen */
+.overlay-full {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+}
+
+/* ========================================
+   RESPONSIVE UTILITIES
+   ======================================== */
+
+@media (max-width: 768px) {
+    .mobile-stack {
+        flex-direction: column;
+    }
+    
+    .mobile-full-width {
+        width: 100%;
+    }
+    
+    .mobile-hide {
+        display: none;
+    }
+    
+    .mobile-center {
+        text-align: center;
+    }
+}
+
+@media (min-width: 769px) {
+    .desktop-show {
+        display: block;
+    }
+    
+    .desktop-flex {
+        display: flex;
+    }
+}

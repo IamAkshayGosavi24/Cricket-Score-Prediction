@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8fafc">
+    <title>Cricket Score Predictor - Modern UI Showcase</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme-modern.css') }}">
+    
+    <style>
+        /* Override font family for modern look */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Demo showcase styles */
+        .demo-section {
+            padding: 3rem 0;
+        }
+        
+        .demo-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-2xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-normal);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-2xl);
+            border-color: var(--primary-blue);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        .component-showcase {
+            background: var(--bg-card);
+            border-radius: var(--radius-2xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .component-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Glassmorphism -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="cricket-icon">🏏</span>
+                    <h1>Cricket Predictor</h1>
+                </div>
+                
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="#" class="nav-link active">Home</a></li>
+                        <li><a href="#features" class="nav-link">Features</a></li>
+                        <li><a href="#components" class="nav-link">Components</a></li>
+                        <li><a href="#" class="nav-link">About</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="user-menu">
+                    <!-- Theme Toggle -->
+                    <div class="theme-toggle" id="theme-toggle">
+                        <button class="theme-btn active" data-theme="light" title="Light Mode">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="dark" title="Dark Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="user-avatar" title="User Profile">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container-wide">
+            
+            <!-- Hero Section with Gradient -->
+            <section class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <h2 class="hero-welcome">Welcome to Cricket Score Predictor 👋</h2>
+                        <p class="hero-subtitle">AI-Powered Real-Time Score Prediction with Modern UI/UX</p>
+                        
+                        <div class="hero-stats">
+                            <div class="hero-stat">
+                                <span class="hero-stat-value">50K+</span>
+                                <span class="hero-stat-label">Predictions</span>
+                            </div>
+                            <div class="hero-stat">
+                                <span class="hero-stat-value">95%</span>
+                                <span class="hero-stat-label">Accuracy</span>
+                            </div>
+                            <div class="hero-stat">
+                                <span class="hero-stat-value">10K+</span>
+                                <span class="hero-stat-label">Users</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Features Showcase -->
+            <section id="features" class="demo-section">
+                <h2 class="demo-title">Modern Features</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <h3 class="feature-title">Dark & Light Modes</h3>
+                        <p class="feature-description">
+                            Seamlessly switch between dark and light themes. Your preference is saved and persists across sessions. 
+                            Easy on the eyes, day or night.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-glass-whiskey"></i>
+                        </div>
+                        <h3 class="feature-title">Glassmorphism Design</h3>
+                        <p class="feature-description">
+                            Modern glass-like UI components with blur effects, transparency, and subtle borders for a premium look.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Fully Responsive</h3>
+                        <p class="feature-description">
+                            Perfect on every device - mobile, tablet, and desktop. Adaptive layouts that work everywhere.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="feature-title">Smooth Animations</h3>
+                        <p class="feature-description">
+                            Delightful micro-interactions, hover effects, and transitions that enhance user experience without being distracting.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="feature-title">Professional Colors</h3>
+                        <p class="feature-description">
+                            IPL-inspired blue and orange palette with excellent contrast ratios for accessibility and visual appeal.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Accessible Design</h3>
+                        <p class="feature-description">
+                            WCAG compliant colors, proper spacing, keyboard navigation, and screen reader friendly markup.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Components Showcase -->
+            <section id="components" class="demo-section">
+                <h2 class="demo-title">UI Components</h2>
+                
+                <!-- Buttons -->
+                <div class="component-showcase">
+                    <h3 class="component-title">Buttons</h3>
+                    <div class="button-group">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-rocket"></i>
+                            Primary Button
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-star"></i>
+                            Secondary Button
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-border-all"></i>
+                            Outline Button
+                        </button>
+                        <button class="btn btn-ghost">
+                            <i class="fas fa-ghost"></i>
+                            Ghost Button
+                        </button>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-primary btn-sm">Small</button>
+                        <button class="btn btn-primary">Normal</button>
+                        <button class="btn btn-primary btn-lg">Large</button>
+                        <button class="btn btn-primary" disabled>Disabled</button>
+                    </div>
+                </div>
+                
+                <!-- Cards -->
+                <div class="component-showcase">
+                    <h3 class="component-title">Cards</h3>
+                    <div class="grid-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">
+                                    <i class="fas fa-chart-line card-icon"></i>
+                                    Default Card
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <p>This is a standard card component with header, body, and footer sections.</p>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-sm btn-primary">Action</button>
+                            </div>
+                        </div>
+                        
+                        <div class="widget-card card-primary">
+                            <div class="card-header">
+                                <h4 class="card-title">
+                                    <i class="fas fa-cricket card-icon"></i>
+                                    Widget Card
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Widget cards with colored borders for different content types.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <h4 class="feature-title">Premium Card</h4>
+                            <p class="feature-description">Glassmorphism effect with backdrop blur and subtle shadows.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Forms -->
+                <div class="component-showcase">
+                    <h3 class="component-title">Form Elements</h3>
+                    <div style="max-width: 600px;">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-user label-icon"></i>
+                                Full Name
+                            </label>
+                            <input type="text" class="form-control" placeholder="John Doe">
+                            <small class="form-help">Enter your complete name</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-envelope label-icon"></i>
+                                Email Address
+                            </label>
+                            <div class="input-group">
+                                <i class="fas fa-at input-icon"></i>
+                                <input type="email" class="form-control" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-lock label-icon"></i>
+                                Password
+                            </label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" placeholder="••••••••">
+                                <i class="fas fa-eye input-icon-right"></i>
+                            </div>
+                            <small class="form-help">Must be at least 8 characters</small>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" checked>
+                                Remember me
+                            </label>
+                            
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox">
+                                Subscribe to newsletter
+                            </label>
+                        </div>
+                        
+                        <div class="button-group mt-3">
+                            <button class="btn btn-primary btn-block">Submit</button>
+                            <button class="btn btn-outline">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Badges -->
+                <div class="component-showcase">
+                    <h3 class="component-title">Badges</h3>
+                    <div class="flex gap-2 flex-wrap">
+                        <span class="badge badge-primary">Primary</span>
+                        <span class="badge badge-success">Success</span>
+                        <span class="badge badge-warning">Warning</span>
+                        <span class="badge badge-danger">Danger</span>
+                        <span class="badge badge-orange">Orange</span>
+                    </div>
+                </div>
+                
+                <!-- Table -->
+                <div class="component-showcase">
+                    <h3 class="component-title">Data Table</h3>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Player</th>
+                                    <th>Runs</th>
+                                    <th>Balls</th>
+                                    <th>Strike Rate</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Virat Kohli</td>
+                                    <td>82</td>
+                                    <td>53</td>
+                                    <td>154.72</td>
+                                    <td><span class="badge badge-success">Not Out</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Rohit Sharma</td>
+                                    <td>45</td>
+                                    <td>32</td>
+                                    <td>140.63</td>
+                                    <td><span class="badge badge-warning">Caught</span></td>
+                                </tr>
+                                <tr>
+                                    <td>MS Dhoni</td>
+                                    <td>38</td>
+                                    <td>21</td>
+                                    <td>180.95</td>
+                                    <td><span class="badge badge-success">Not Out</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <p>AI-powered cricket score prediction using advanced machine learning algorithms for accurate real-time predictions.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <p><a href="#">Home</a></p>
+                    <p><a href="#">Features</a></p>
+                    <p><a href="#">Documentation</a></p>
+                    <p><a href="#">Contact</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <p><a href="#">Privacy Policy</a></p>
+                    <p><a href="#">Terms of Service</a></p>
+                    <p><a href="#">Cookie Policy</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <p><a href="#"><i class="fab fa-twitter"></i> Twitter</a></p>
+                    <p><a href="#"><i class="fab fa-github"></i> GitHub</a></p>
+                    <p><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cricket Score Predictor. Built with ❤️ using Modern UI/UX Principles.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" class="scroll-to-top" title="Scroll to Top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/ui-modern.js') }}"></script>
+    
+    <script>
+        // Demo: Show toast on button clicks
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (!this.classList.contains('disabled') && !this.disabled) {
+                    const buttonText = this.textContent.trim();
+                    showToast(`You clicked: ${buttonText}`, 'info', 3000);
+                }
+            });
+        });
+        
+        // Add ripple effect to all buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                
+                button.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        console.log('🎨 Modern UI Demo Loaded Successfully!');
+        console.log('✨ Try toggling dark/light mode in the top right corner');
+        console.log('📜 Scroll down to see scroll-to-top button appear');
+        console.log('🎯 Click any button to see ripple effects and toast notifications');
+    </script>
+</body>
+</html>
